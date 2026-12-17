@@ -1,0 +1,35 @@
+name: Daily SEC 13D/13G & 13F Whale Snapshot
+
+on:
+  schedule:
+    - cron: "35 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-sec-whale-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh LIVE-WHALE-FILINGS.md
+        run: python -B update_index.py --output LIVE-WHALE-FILINGS.md
+      - name: Commit snapshot changes if modified
+        run: |
+          git config user.name "PastLiiight"
+          git config user.email "249278322+PastLiiight@users.noreply.github.com"
+          if [ -n "$(git status --porcelain LIVE-WHALE-FILINGS.md)" ]; then
+            git add LIVE-WHALE-FILINGS.md
+            git commit -m "chore: update LIVE-WHALE-FILINGS.md"
+            git push origin HEAD:main
+          else
+            echo "No SEC whale snapshot changes detected."
+          fi

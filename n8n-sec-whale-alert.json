@@ -1,0 +1,192 @@
+{
+  "name": "Past Light — SEC 13D/13G Activist & 13F-HR Whale Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 35
+            }
+          ]
+        }
+      },
+      "id": "pl-whale-schedule",
+      "name": "Daily Activist & Whale Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/zhengheee~sec-13d-13f-whale-diff/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"streams\": [\"13D\", \"13G\", \"13F\"],\n  \"daysBack\": 2,\n  \"onlyInitialFilings\": false,\n  \"includeTopHoldings\": true,\n  \"maxItems\": 30\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "pl-whale-apify",
+      "name": "Run Apify SEC 13D/13G & 13F Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "signal-priority-is-high",
+              "leftValue": "={{ $json.signal_priority }}",
+              "rightValue": "HIGH",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "pl-whale-if",
+      "name": "High Priority Whale Signal?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nconst is13F = r.source_stream === '13F';\nconst fmtUsd = (v) => (typeof v === 'number' ? `$${v.toLocaleString('en-US')}` : 'n/a');\nconst tickers = Array.isArray(r.tickers) && r.tickers.length > 0 ? ` (${r.tickers.join(', ')})` : '';\nconst tags = Array.isArray(r.signal_tags) ? r.signal_tags.join(', ') : '';\nconst topH = Array.isArray(r.top_holdings) && r.top_holdings.length > 0 ? r.top_holdings.slice(0, 3).join('; ') : 'n/a';\nconst lines = [\n  `[${r.source_stream || 'SEC'}] [${r.signal_priority || 'HIGH'}] ${r.filer_name || r.filer_cik}`,\n  `Form: ${r.form_type || ''} | Filed: ${r.filed_date || ''} | Event/Period: ${r.event_or_period_date || 'n/a'}`,\n  is13F ? `13F Portfolio: ${fmtUsd(r.portfolio_value_usd)} across ${r.holdings_count ?? 'n/a'} positions` : `Target: ${r.issuer_name || 'n/a'}${tickers} | CUSIP: ${r.cusip || 'n/a'}`,\n  is13F ? `Top Holdings: ${topH}` : `Ownership: ${r.ownership_percent ?? 'n/a'}% (${typeof r.shares_owned === 'number' ? r.shares_owned.toLocaleString('en-US') : 'n/a'} shares)`,\n  `Signals: ${tags}`,\n  `SHA-256: ${r.snapshot_sha256 || ''}`,\n  `SEC Filing: ${r.filing_index_url || r.primary_xml_url || ''}`\n];\nreturn {\n  json: {\n    accession_number: r.accession_number,\n    source_stream: r.source_stream,\n    form_type: r.form_type,\n    signal_priority: r.signal_priority,\n    filed_date: r.filed_date,\n    filer_name: r.filer_name,\n    issuer_name: r.issuer_name,\n    tickers: r.tickers || [],\n    cusip: r.cusip,\n    ownership_percent: r.ownership_percent,\n    shares_owned: r.shares_owned,\n    portfolio_value_usd: r.portfolio_value_usd,\n    holdings_count: r.holdings_count,\n    top_holdings: r.top_holdings || [],\n    signal_tags: r.signal_tags || [],\n    snapshot_sha256: r.snapshot_sha256,\n    filing_index_url: r.filing_index_url,\n    alert_text: lines.join('\\n')\n  }\n};"
+      },
+      "id": "pl-whale-format",
+      "name": "Format Activist & Whale Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.alert_text, accession_number: $json.accession_number, source_stream: $json.source_stream, form_type: $json.form_type, signal_priority: $json.signal_priority, filed_date: $json.filed_date, filer_name: $json.filer_name, issuer_name: $json.issuer_name, tickers: $json.tickers, cusip: $json.cusip, ownership_percent: $json.ownership_percent, shares_owned: $json.shares_owned, portfolio_value_usd: $json.portfolio_value_usd, holdings_count: $json.holdings_count, top_holdings: $json.top_holdings, signal_tags: $json.signal_tags, snapshot_sha256: $json.snapshot_sha256, filing_index_url: $json.filing_index_url }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "pl-whale-webhook",
+      "name": "Push Slack / Webhook Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Activist & Whale Check": {
+      "main": [
+        [
+          {
+            "node": "Run Apify SEC 13D/13G & 13F Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify SEC 13D/13G & 13F Monitor": {
+      "main": [
+        [
+          {
+            "node": "High Priority Whale Signal?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High Priority Whale Signal?": {
+      "main": [
+        [
+          {
+            "node": "Format Activist & Whale Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format Activist & Whale Alert": {
+      "main": [
+        [
+          {
+            "node": "Push Slack / Webhook Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

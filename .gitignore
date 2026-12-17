@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+WHALE_BRIEF.md
+*.tmp
