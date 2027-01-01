@@ -2,8 +2,8 @@
 
 Auto-updated daily snapshot parsed directly from official **U.S. SEC EDGAR structured XML** (`SCHEDULE 13D`, `SCHEDULE 13G`, and `13F-HR` + `informationTable`).
 
-- **Featured Filings:** `18` (`13D Activist`: `6`, `13G Passive >5%`: `6`, `13F-HR Institutional`: `6`, `HIGH Priority`: `5`)
-- **Latest SEC Filing Date:** `2026-12-30` (Lookback window: `7d`)
+- **Featured Filings:** `18` (`13D Activist`: `6`, `13G Passive >5%`: `6`, `13F-HR Institutional`: `6`, `HIGH Priority`: `8`)
+- **Latest SEC Filing Date:** `2026-12-31` (Lookback window: `7d`)
 - **Hosted Apify Actor (128 MB, Zero Proxy Cost, MCP & n8n Ready):** [apify.com/zhengheee/sec-13d-13f-whale-diff](https://apify.com/zhengheee/sec-13d-13f-whale-diff)
 - **Managed Superinvestor & Activist Cross-Filing Alerts:** [pastlight.dev](https://pastlight.dev/)
 
@@ -11,24 +11,24 @@ Auto-updated daily snapshot parsed directly from official **U.S. SEC EDGAR struc
 
 | Priority | Form | Filed | Filer / Fund | Target Issuer / Top Holding | Stake % / 13F AUM | Signals | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **HIGH** | [SCHEDULE 13D](https://www.sec.gov/Archives/edgar/data/2119292/000119312526515404/0001193125-26-515404-index.htm) | `2026-12-30` | Plancton | Pasqal Holding SA (PSQL, PSQLW) | `10.5%` | `ACTIVIST_13D, NEW_ACTIVIST_CAMPAI…` | `acdafda1e17d` |
-| **HIGH** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1852767/000121390026133823/0001213900-26-133823-index.htm) | `2026-12-30` | Daniel Freifeld | Marti Technologies, Inc. (MRT) | `12.86%` | `ACTIVIST_13D, SUPER_STAKE_10PCT` | `edf438a1373d` |
-| **HIGH** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1871638/000121390026134120/0001213900-26-134120-index.htm) | `2026-12-30` | Lane Bess | Blaize Holdings, Inc. (BZAI, BZAIW) | `12.8%` | `ACTIVIST_13D, SUPER_STAKE_10PCT` | `82ef99132d94` |
-| **HIGH** | [SCHEDULE 13D](https://www.sec.gov/Archives/edgar/data/1574235/000149315226058925/0001493152-26-058925-index.htm) | `2026-12-30` | Jerold Winograd | Eos SENOLYTIX, Inc. (f/k/a Pulmatrix, Inc.)… | `9.99%` | `ACTIVIST_13D, NEW_ACTIVIST_CAMPAI…` | `a812cc0bfba2` |
-| **HIGH** | [13F-HR](https://www.sec.gov/Archives/edgar/data/1670322/000139834426022269/0001398344-26-022269-index.htm) | `2026-12-28` | Novant Asset Management, LLC | ISHARES TR (464287200): $201.17M (262,676 S… | `$1.01B` | `INSTITUTIONAL_13F, MEGA_FUND_1B` | `6fe757d59b4f` |
-| **MEDIUM** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1946703/000121390026133808/0001213900-26-133808-index.htm) | `2026-12-30` | Zheng Mingjie | WEBUY GLOBAL LTD (WBUY) | `3.46%` | `ACTIVIST_13D` | `1fc34c05cf81` |
-| **MEDIUM** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1620463/000165556626000005/0001655566-26-000005-index.htm) | `2026-12-30` | Sermonix Pharmaceuticals, Inc. | LeonaBio, Inc. (LONA) | `2.5%` | `ACTIVIST_13D` | `8e870c9ca775` |
-| **MEDIUM** | [SCHEDULE 13G](https://www.sec.gov/Archives/edgar/data/1741530/000201403926000008/0002014039-26-000008-index.htm) | `2026-12-30` | Triata Capital Ltd | Qfin Holdings, Inc. (QFIN, QFNHF) | `5.2%` | `PASSIVE_WHALE_13G, NEW_5PCT_STAKE` | `cd8de1c0fb56` |
-| **MEDIUM** | [SCHEDULE 13G](https://www.sec.gov/Archives/edgar/data/1508475/000201403926000009/0002014039-26-000009-index.htm) | `2026-12-30` | Triata Capital Ltd | VNET Group, Inc. (VNET) | `5.1%` | `PASSIVE_WHALE_13G, NEW_5PCT_STAKE` | `0a1ab27c78c1` |
-| **MEDIUM** | [SCHEDULE 13G](https://www.sec.gov/Archives/edgar/data/1737995/000202970826000003/0002029708-26-000003-index.htm) | `2026-12-30` | Avenir Tech Ltd | SkyAI, Inc. (SKYA, SKYAW) | `6.4%` | `PASSIVE_WHALE_13G, NEW_5PCT_STAKE` | `de77b8268b47` |
-| **MEDIUM** | [SCHEDULE 13G](https://www.sec.gov/Archives/edgar/data/1822791/000210618126000012/0002106181-26-000012-index.htm) | `2026-12-30` | Kalehua Capital Management LLC | Clene Inc. (CLNN) | `6.1%` | `PASSIVE_WHALE_13G, NEW_5PCT_STAKE` | `952f24088f05` |
-| **MEDIUM** | [13F-HR](https://www.sec.gov/Archives/edgar/data/1509550/000150955026000013/0001509550-26-000013-index.htm) | `2026-12-28` | Sequent Asset Management, LLC | Fidelity Tr 500 Index Ins Prem (315911750):… | `$243.12M` | `INSTITUTIONAL_13F, MID_FUND_100M` | `83dea8a86f57` |
+| **HIGH** | [SCHEDULE 13G](https://www.sec.gov/Archives/edgar/data/2014254/000121390026134267/0001213900-26-134267-index.htm) | `2026-12-31` | FAR EAST MACHINERY CO., LTD. | FST Corp. (KBSX, FSTWF) | `25.02%` | `PASSIVE_WHALE_13G, NEW_5PCT_STAKE…` | `0b181b31891e` |
+| **HIGH** | [SCHEDULE 13G/A](https://www.sec.gov/Archives/edgar/data/2016221/000121390026134601/0001213900-26-134601-index.htm) | `2026-12-31` | Melar Acquisition Sponsor I L… | Everli Global Holdings Inc. (EVRL, EVRLW) | `47.1%` | `PASSIVE_WHALE_13G, SUPER_STAKE_10…` | `618f0627f659` |
+| **HIGH** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1494582/000139834426022714/0001398344-26-022714-index.htm) | `2026-12-31` | Magnolia Capital Fund, LP | Boston Omaha Corporation (BOC) | `17.5%` | `ACTIVIST_13D, SUPER_STAKE_10PCT` | `82aad34cc6e2` |
+| **HIGH** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1786248/000143774926040979/0001437749-26-040979-index.htm) | `2026-12-31` | DONDERO JAMES D | NexPoint Real Estate Finance, Inc. (NREF, N… | `56.1%` | `ACTIVIST_13D, SUPER_STAKE_10PCT` | `6d5530083a7d` |
+| **HIGH** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1566610/000149315226059138/0001493152-26-059138-index.htm) | `2026-12-31` | Manuel Stotz | TON Strategy Company (TONX) | `21.75%` | `ACTIVIST_13D, SUPER_STAKE_10PCT` | `75cc6f09502c` |
+| **HIGH** | [SCHEDULE 13G](https://www.sec.gov/Archives/edgar/data/1840102/000152013826000612/0001520138-26-000612-index.htm) | `2026-12-31` | Hawkeye Digital, Inc. | SPECIFICITY, INC. (SPTY, HWKE) | `10.47%` | `PASSIVE_WHALE_13G, NEW_5PCT_STAKE…` | `845072743c7f` |
+| **HIGH** | [SCHEDULE 13G/A](https://www.sec.gov/Archives/edgar/data/1680367/000161720126000010/0001617201-26-000010-index.htm) | `2026-12-31` | Prosight Fund, LP | Shattuck Labs, Inc. (STTK) | `10.14%` | `PASSIVE_WHALE_13G, SUPER_STAKE_10…` | `10bf1e049bea` |
+| **HIGH** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1680378/000173112226001612/0001731122-26-001612-index.htm) | `2026-12-31` | GLENBROOK CAPITAL MANAGEMENT | SenesTech, Inc. (SNES) | `34.3%` | `ACTIVIST_13D, SUPER_STAKE_10PCT` | `bd2b4c96e1f7` |
+| **MEDIUM** | [13F-HR/A](https://www.sec.gov/Archives/edgar/data/949853/000094985326000022/0000949853-26-000022-index.htm) | `2026-12-31` | P.A.W. CAPITAL CORP | MICROSOFT CORP (594918104): $13.33M (26,790… | `$288.36M` | `INSTITUTIONAL_13F, MID_FUND_100M,…` | `782357d4520d` |
+| **MEDIUM** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/2074973/000121390026134695/0001213900-26-134695-index.htm) | `2026-12-31` | M. Klein Associates, Inc. | Agility Robotics, Inc. (AGLT, AGLTW) | `4.9%` | `ACTIVIST_13D` | `3810f1c78158` |
+| **MEDIUM** | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1848416/000149315226059141/0001493152-26-059141-index.htm) | `2026-12-31` | Archos George Peter | Verano Holdings Corp. (VRNO) | `9.9%` | `ACTIVIST_13D` | `22d4abc11970` |
+| **MEDIUM** | [SCHEDULE 13G/A](https://www.sec.gov/Archives/edgar/data/1775085/000216144826000002/0002161448-26-000002-index.htm) | `2026-12-31` | HU SIGANG | China Liberal Education Holdings Ltd | `9.7%` | `PASSIVE_WHALE_13G` | `2f2ba33348b8` |
+| **MEDIUM** | [SCHEDULE 13G](https://www.sec.gov/Archives/edgar/data/1031093/000217077826000001/0002170778-26-000001-index.htm) | `2026-12-31` | LSM Holdings Ltd. | SILVER BULL RESOURCES, INC. (SVBL) | `6.3%` | `PASSIVE_WHALE_13G, NEW_5PCT_STAKE` | `e618f4a0cc4c` |
 | **MEDIUM** | [13F-HR](https://www.sec.gov/Archives/edgar/data/2170497/000217049726000003/0002170497-26-000003-index.htm) | `2026-12-28` | Kirtland Financial Management… | APPLE INC (037833100): $13.82M (47,766 SH) | `$104.35M` | `INSTITUTIONAL_13F, MID_FUND_100M` | `6cabeb2993d2` |
 | **MEDIUM** | [13F-HR](https://www.sec.gov/Archives/edgar/data/2170497/000217049726000004/0002170497-26-000004-index.htm) | `2026-12-28` | Kirtland Financial Management… | APPLE INC (037833100): $15.96M (47,919 SH) | `$111.92M` | `INSTITUTIONAL_13F, MID_FUND_100M` | `054f5e664320` |
-| **LOW** | [SCHEDULE 13G/A](https://www.sec.gov/Archives/edgar/data/1947210/000175392626002525/0001753926-26-002525-index.htm) | `2026-12-30` | Smith Jeffrey Loren | High Roller Technologies, Inc. (ROLR) | `0%` | `PASSIVE_WHALE_13G` | `569581da0866` |
-| **LOW** | [SCHEDULE 13G/A](https://www.sec.gov/Archives/edgar/data/1792030/000216551226000004/0002165512-26-000004-index.htm) | `2026-12-30` | Pipitone Edmund Demeo | IM Cannabis Corp. (IMCC) | `3.1%` | `PASSIVE_WHALE_13G` | `b0e7e64383e6` |
-| **LOW** | [13F-HR](https://www.sec.gov/Archives/edgar/data/2170497/000217049726000001/0002170497-26-000001-index.htm) | `2026-12-28` | Kirtland Financial Management… | APPLE INC (037833100): $13.38M (49,217 SH) | `$92.96M` | `INSTITUTIONAL_13F` | `a40e8f1c25c6` |
-| **LOW** | [13F-HR](https://www.sec.gov/Archives/edgar/data/2170497/000217049726000002/0002170497-26-000002-index.htm) | `2026-12-28` | Kirtland Financial Management… | APPLE INC (037833100): $12.49M (49,218 SH) | `$92.67M` | `INSTITUTIONAL_13F` | `8a2d0c1ad928` |
+| **LOW** | [13F-HR/A](https://www.sec.gov/Archives/edgar/data/949853/000094985326000021/0000949853-26-000021-index.htm) | `2026-12-31` | P.A.W. CAPITAL CORP | PENGUIN SOLUTIONS INC (G8232Y101): $9.32M (… | `$53.63M` | `INSTITUTIONAL_13F, RESTATEMENT_OR…` | `d55e0172e96b` |
+| **LOW** | [13F-HR](https://www.sec.gov/Archives/edgar/data/1234074/000119312526515837/0001193125-26-515837-index.htm) | `2026-12-31` | SPRUCEGROVE INVESTMENT MANAGE… | NONE (000000000): $0 (0 SH) | `$0` | `INSTITUTIONAL_13F` | `854f3f9bf8c1` |
+| **LOW** | [13F-HR](https://www.sec.gov/Archives/edgar/data/1848237/000184823726000014/0001848237-26-000014-index.htm) | `2026-12-31` | SkyView Investment Advisors,… | GOLDMAN SACHS ETF TR (381430503): $86.3K (5… | `$421.6K` | `INSTITUTIONAL_13F` | `ff8f744b23ec` |
 
 ---
 
